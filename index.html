@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zefir – pokoje w Mielnie-Unieściu</title>
+<meta name="claude:search" content="Projekt nowej strony internetowej domu wczasowego z pokojami nad morzem. Jednostronicowa witryna ze zdjęciem zachodu słońca nad Bałtykiem, galerią pokoi, zasadami pobytu, bezpieczną informacją o wpłacie zaliczki i kontaktem. Landing page bez skryptów, w barwach morza i słońca.">
+<meta name="description" content="Dom wczasowy Zefir w Mielnie-Unieściu: pokoje 2–4 osobowe z łazienkami, 100 m od plaży i przystani rybackiej, bezpłatny parking.">
+<meta property="og:title" content="Zefir – pokoje 100 m od plaży w Mielnie-Unieściu">
+<meta property="og:image" content="img/hero2.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a23);--ink:light-dark(#0d2633,#e9f1f4);--mute:light-dark(#506874,#a5b9c3);
+--sea:#0b5577;--deep:#062c3e;--soft:light-dark(#f1f6f8,#0c2531);--sun:#f28c28;--line:light-dark(#dde6ea,#1b3a48);--card:light-dark(#ffffff,#0e2a37);--link:light-dark(#0b5577,#8fd0ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,62px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lead{font-size:19px;color:var(--mute)}
+
+header{position:sticky;top:0;z-index:10;background:light-dark(#ffffffee,#071a23ee);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px Outfit,sans-serif}
+.logo img{height:54px;width:auto}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px}
+nav a:hover{background:var(--soft)}
+nav .tel{display:inline-flex;align-items:center;gap:6px;color:var(--link);font-size:17px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sun);color:#1d1206;font-weight:700;text-decoration:none;border:2px solid var(--sun)}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffffaa}
+nav .btn{min-height:42px;padding:0 18px;margin-left:8px;color:#1d1206}
+
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:#1a1410 url(img/hero2.jpg) center 60%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0c12d9 0%,#0a0c1288 45%,#0a0c1200 75%),linear-gradient(0deg,#0a0c12cc,transparent 45%)}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:clamp(40px,8vh,90px)}
+.hero h1{color:#fff;max-width:13ch}
+.hero p{font-size:20px;color:#f4ece2;max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:15px;color:#f4ece2;padding:0;list-style:none}
+.badges li::before{content:"✓ ";color:var(--sun);font-weight:700}
+
+.facts{background:var(--deep);color:#fff}
+.facts ul{list-style:none;margin:0;padding:26px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.facts b{display:block;font:700 34px/1.1 Outfit,sans-serif;color:#ffc98a}
+.facts span{color:#c8d7de;font-size:15px}
+
+section{padding:88px 0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center}
+.photo{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px -24px #0b2a3a80}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.near{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 28px}
+.near li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}
+.near span:last-child{font-weight:600;color:var(--link)}
+
+#pokoje{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:#062c3ee6;color:#fff;font-size:14px;padding:5px 12px;border-radius:999px}
+.g1{grid-column:span 2;grid-row:span 2}.g2{grid-column:span 2}.g5{grid-column:span 4}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.g1,.g2,.g5{grid-column:span 2}.g1{grid-row:span 1}}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.type{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.type p{color:var(--mute);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:14px;padding:4px 12px;border-radius:999px;background:light-dark(#e4f0f5,#143e51)}
+
+.band{position:relative;color:#fff;background:#0b2a3a url(img/hero3.jpg) center 22%/cover no-repeat;padding:120px 0}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#062c3ee6 70%)}
+.band .wrap{position:relative;display:flex;justify-content:flex-end}
+.band div div{max-width:460px}
+.band p{color:#dbe8ee}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:30px}
+.rule{background:var(--soft);border-radius:18px;padding:22px}
+.rule b{display:block;font:700 28px/1.1 Outfit,sans-serif;margin-bottom:6px;color:var(--link)}
+.rule span{color:var(--mute)}
+
+.pay{background:var(--deep);color:#fff}
+.pay a{color:#ffc98a}
+.steps{counter-reset:s;list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--sun);color:#1d1206;font:700 18px Outfit,sans-serif;display:grid;place-items:center}
+.acct{background:#ffffff10;border:1px solid #ffffff2e;border-radius:22px;padding:30px}
+.acct small{color:#b8cbd4;font-size:14px}
+.num{font:700 clamp(21px,3vw,30px)/1.3 Outfit,sans-serif;word-spacing:.25em;color:#ffc98a;margin:6px 0 4px;overflow-wrap:anywhere}
+.warn{background:#f28c281f;border-left:4px solid var(--sun);padding:16px 18px;border-radius:0 14px 14px 0;margin-top:20px;color:#f4ece2}
+
+.big{display:block;font:700 clamp(28px,4vw,40px)/1.2 Outfit,sans-serif;text-decoration:none;margin:6px 0 4px}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+footer{background:#041821;color:#a9bcc5;padding:30px 0;font-size:15px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer img{height:38px;width:auto}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Zefir, strona główna"><img src="img/logo.png" alt="Zefir pokoje" width="49" height="46"></a>
+<nav aria-label="Menu"><a href="#o-nas">O nas</a><a href="#pokoje">Pokoje</a><a href="#informacje">Informacje</a><a href="#zaliczka">Zaliczka</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+48504402101"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>504 402 101</a><a class="btn" href="https://www.booking.com/hotel/pl/zefir-pokoje.html" rel="noopener noreferrer">Rezerwuj</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Zefir, Mielno-Unieście"><div class="wrap">
+<h1>Pokoje 100 m od plaży w Mielnie‑Unieściu</h1>
+<p>Kameralny dom wczasowy przy przystani rybackiej. Własna łazienka w każdym pokoju, bezpłatny parking i zachody słońca na wyciągnięcie ręki.</p>
+<div class="cta"><a class="btn" href="https://www.booking.com/hotel/pl/zefir-pokoje.html" rel="noopener noreferrer">Sprawdź wolne terminy</a><a class="btn ghost" href="tel:+48504402101">Zadzwoń: 504 402 101</a></div>
+<ul class="badges"><li>pokoje 2–4 osobowe</li><li>łazienka, TV i lodówka</li><li>osobne wejścia na parterze</li></ul>
+</div></section>
+
+<div class="facts"><div class="wrap"><ul>
+<li><b>100 m</b><span>do plaży</span></li>
+<li><b>100 m</b><span>do przystani rybackiej</span></li>
+<li><b>15 min</b><span>spacerem do centrum Mielna</span></li>
+<li><b>0 zł</b><span>parking na terenie ośrodka</span></li>
+</ul></div></div>
+
+<section id="o-nas"><div class="wrap split">
+<div class="photo"><img src="img/budynek.jpg" alt="Budynek domu wczasowego Zefir z napisem na elewacji i parkingiem przed wejściem" width="1200" height="710" loading="lazy"></div>
+<div>
+<h2>Spokojny wypoczynek tuż przy morzu</h2>
+<p class="lead">Serdecznie zapraszamy do domu wczasowego „Zefir” w Mielnie-Unieściu.</p>
+<p>Na plażę dojdziecie w dwie minuty, a na przystań rybacką, gdzie zawsze czeka świeża ryba, tyle samo. Pokoje na parterze mają własne, niezależne wejścia, co jest wygodne zwłaszcza dla rodzin z dziećmi.</p>
+<ul class="near">
+<li><span>Sklep spożywczy</span><span>ok. 20 m</span></li>
+<li><span>Smażalnia ryb</span><span>ok. 15 m</span></li>
+<li><span>Stołówka</span><span>ok. 15 m</span></li>
+<li><span>Boisko Orlik</span><span>w okolicy</span></li>
+</ul>
+</div>
+</div></section>
+
+<section id="pokoje"><div class="wrap">
+<div class="head"><div><h2>Pokoje</h2><p class="lead">Jasne pokoje dla 2–4 osób. Każdy z łazienką, telewizorem i lodówką.</p></div><a class="btn" href="https://www.booking.com/hotel/pl/zefir-pokoje.html" rel="noopener noreferrer">Zarezerwuj pokój</a></div>
+<div class="gallery">
+<figure class="g1"><img src="img/pokoj-a.jpg" alt="Pokój z łóżkiem małżeńskim i łóżkiem piętrowym" loading="lazy"><figcaption>Pokój rodzinny</figcaption></figure>
+<figure class="g2"><img src="img/pokoj-d.jpg" alt="Pokój na parterze z rozkładanymi sofami i wyjściem na zewnątrz" loading="lazy"><figcaption>Parter z osobnym wejściem</figcaption></figure>
+<figure><img src="img/pokoj-c.jpg" alt="Pokój z telewizorem, stolikiem i krzesłami" loading="lazy"></figure>
+<figure><img src="img/pokoj-e.jpg" alt="Pokój z sofą, lodówką i stołem" loading="lazy"></figure>
+<figure class="g5"><img src="img/pokoj-b.jpg" alt="Panorama pokoju z dwiema sofami i telewizorem" loading="lazy"></figure>
+</div>
+<div class="types">
+<article class="type"><h3>Parter, niezależne wejście</h3><p>Pokoje 01, 02, 03 i 06. Dla 2–4 osób, z własnym wejściem z zewnątrz.</p><ul class="tags"><li>łazienka</li><li>TV</li><li>lodówka</li></ul></article>
+<article class="type"><h3>Piętro</h3><p>Pokój 2 dla 2–4 osób, z łazienką w pokoju.</p><ul class="tags"><li>łazienka</li><li>TV</li><li>lodówka</li></ul></article>
+<article class="type"><h3>Dla każdego gościa</h3><p>Bezpłatny, bezpieczny parking na terenie ośrodka, w cenie pobytu.</p><ul class="tags"><li>parking</li><li>blisko plaży</li></ul></article>
+</div>
+</div></section>
+
+<section class="band" aria-label="Przystań rybacka"><div class="wrap"><div>
+<h2>Świeża ryba prosto z kutra</h2>
+<p>Przystań rybacka w Unieściu jest 100 metrów od nas. Tuż obok działają smażalnie, w których zjecie świeżą bałtycką rybę.</p>
+</div></div></section>
+
+<section id="informacje"><div class="wrap">
+<h2>Dobrze wiedzieć przed przyjazdem</h2>
+<div class="rules">
+<div class="rule"><b>od 14:00</b><span>zameldowanie</span></div>
+<div class="rule"><b>do 10:00</b><span>wymeldowanie</span></div>
+<div class="rule"><b>2,80 zł</b><span>opłata miejscowa za osobę i dobę, zgodnie z uchwałą Rady Gminy Mielno nr LVIII/627/2022</span></div>
+<div class="rule"><b>Bez dymu</b><span>w pokojach obowiązuje całkowity zakaz palenia</span></div>
+<div class="rule"><b>Bez zwierząt</b><span>nie przyjmujemy psów ani kotów</span></div>
+</div>
+</div></section>
+
+<section id="zaliczka" class="pay"><div class="wrap split">
+<div>
+<h2>Zaliczka i bezpieczna wpłata</h2>
+<ol class="steps">
+<li><span>Rezerwujesz przez Booking.com albo telefonicznie.</span></li>
+<li><span>W ciągu 3 dni wpłacasz zaliczkę na nasze konto w Alior Banku.</span></li>
+<li><span>Przed pierwszym przelewem możesz potwierdzić numer, dzwoniąc pod <a href="tel:+48504402101">504 402 101</a>.</span></li>
+</ol>
+</div>
+<div class="acct">
+<small>Numer konta · Alior Bank</small>
+<div class="num">26 XXXX XXXX XXXX XXXX 9397 9381</div>
+<small>W projekcie środkowe cyfry są ukryte.</small>
+<div class="warn"><b>Uwaga na oszustów.</b> Nigdy nie zmieniamy numeru konta SMS-em ani mailem. Jeśli ktoś podaje inny numer, zadzwoń do nas przed przelewem.</div>
+</div>
+</div></section>
+
+<section id="kontakt"><div class="wrap split">
+<div>
+<h2>Kontakt i dojazd</h2>
+<a class="big" href="tel:+48504402101">+48 504 402 101</a>
+<p><a href="mailto:uniescie@gmail.com">uniescie@gmail.com</a></p>
+<p>Dom wczasowy Zefir<br>ul. 6 Marca 30<br>76-032 Mielno-Unieście</p>
+<div class="cta"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=6+Marca+30+Mielno" rel="noopener noreferrer">Otwórz w mapach</a></div>
+</div>
+<div class="map"><svg viewBox="0 0 520 320" role="img" aria-label="Uproszczona mapa: Zefir na mierzei między Morzem Bałtyckim a jeziorem Jamno, obok przystani">
+<rect width="520" height="320" fill="#f3ead6"/>
+<path d="M0 0h520v70q-130 30-260 10T0 90z" fill="#4fb3d9"/>
+<path d="M0 320V230q120-40 260-20t260-10v120z" fill="#8dcbe3"/>
+<path d="M0 150h520" stroke="#fff" stroke-width="10"/>
+<path d="M300 150v-70" stroke="#fff" stroke-width="7"/>
+<circle cx="300" cy="150" r="14" fill="#f28c28" stroke="#fff" stroke-width="4"/>
+<path d="M385 80h40l-6 10h-28z" fill="#0b5577"/>
+<g font-family="Source Sans 3,sans-serif" font-size="16" fill="#062c3e" font-weight="600">
+<text x="20" y="40">Morze Bałtyckie</text><text x="20" y="290">Jezioro Jamno</text>
+<text x="320" y="140">Zefir</text><text x="380" y="114">przystań</text><text x="20" y="140">ul. 6 Marca</text><text x="160" y="196">← centrum Mielna, 15 min spacerem</text>
+</g></svg></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<img src="img/logo.png" alt="Zefir pokoje" width="40" height="38">
+<span>© Dom wczasowy Zefir · ul. 6 Marca 30, Mielno-Unieście</span>
+<span>Strona bez plików cookies.</span>
+</div></footer>
+</body>
+</html>
